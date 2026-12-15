@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bellmoire — Blazers y gabanes</title>
-<meta name="description" content="Bellmoire: blazers y gabanes elegantes. Envíos a toda Colombia.">
+<title>Bellmoire — Blazers, gabanes y trajes</title>
+<meta name="description" content="Bellmoire: blazers, gabanes y trajes. Envíos a toda Colombia y pago sin comisiones con Bre-B.">
+<meta name="theme-color" content="#1a1815">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bellmoire — Blazers, gabanes y trajes">
+<meta property="og:description" content="Elegancia que se lleva puesta. Envíos a toda Colombia.">
+<meta property="og:url" content="https://bellmoire.netlify.app/">
+<meta property="og:image" content="https://bellmoire.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -16,89 +27,163 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
   body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6}
+  body.lock{overflow:hidden}
   a{color:inherit}
-  button{font-family:inherit;cursor:pointer}
+  button{font-family:inherit;cursor:pointer;color:inherit}
 
-  /* Barra superior */
   .announce{background:var(--ink);color:var(--ivory);text-align:center;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:8px 12px}
   header{position:sticky;top:0;z-index:20;background:rgba(246,242,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
-  .logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
-  .nav-links{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:16px}
+  .logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:12px}
+  .logo img{width:34px;height:34px}
+  .nav-links{display:flex;gap:26px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--muted)}
   .nav-links a:hover{color:var(--ink)}
-  .cart-btn{background:none;border:1px solid var(--ink);padding:9px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+  .cart-btn{background:none;border:1px solid var(--ink);padding:9px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px;align-items:center;flex-shrink:0}
   .cart-btn:hover{background:var(--ink);color:var(--ivory)}
   .count{background:var(--ink);color:var(--ivory);border-radius:20px;min-width:20px;height:20px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
   .cart-btn:hover .count{background:var(--ivory);color:var(--ink)}
 
-  /* Portada */
   .hero{max-width:1200px;margin:0 auto;padding:90px 24px 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
   .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,78px);line-height:1.02;margin-bottom:24px}
   .hero h1 em{font-style:italic;color:var(--gold)}
   .hero p{color:var(--muted);max-width:440px;margin-bottom:34px}
-  .btn{display:inline-block;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);padding:15px 34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+  .btn{display:inline-block;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);padding:15px 34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;text-align:center}
   .btn:hover{background:transparent;color:var(--ink)}
-  .btn.ghost{background:transparent;color:var(--ink);margin-left:10px}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
   .btn.ghost:hover{background:var(--ink);color:var(--ivory)}
-  .hero-art{background:linear-gradient(160deg,#e9e1d5,#d8ccbb);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .hero-art{background:linear-gradient(160deg,#e9e1d5,#d8ccbb);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
   .hero-art svg{width:72%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
+  .hero-art img{width:100%;height:100%;object-fit:cover}
   .hero-art span{position:absolute;bottom:18px;left:20px;font-family:var(--serif);font-style:italic;font-size:18px;color:#5d5246}
 
-  /* Beneficios */
   .perks{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
-  .perks div{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);max-width:760px;text-align:center;padding:22px 24px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .perks div{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:22px 24px;font-size:13px;color:var(--muted);letter-spacing:.04em}
   .perks b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--ink);letter-spacing:0}
 
-  /* Catálogo */
   .section{max-width:1200px;margin:0 auto;padding:80px 24px}
+  .section h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1}
   .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px;gap:20px;flex-wrap:wrap}
-  .section-head h2{font-family:var(--serif);font-weight:400;font-size:44px}
-  .filters{display:flex;gap:8px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
   .filters button{background:none;border:1px solid var(--line);padding:8px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .filters button.on{border-color:var(--ink);color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .linkish{background:none;border:none;text-decoration:underline;font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .linkish:hover{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
   .card{display:flex;flex-direction:column}
-  .card .img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;overflow:hidden}
-  .card .img img{width:100%;height:100%;object-fit:cover}
+  .card .img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;overflow:hidden;cursor:pointer;border:none;width:100%}
+  .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .card .img svg{width:70%;height:auto;transition:transform .5s}
-  .card:hover .img svg{transform:scale(1.05)}
-  .tag{position:absolute;top:12px;left:12px;background:var(--paper);font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:4px 9px}
-  .card h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2}
+  .card:hover .img svg,.card:hover .img img{transform:scale(1.05)}
+  .tag{position:absolute;top:12px;left:12px;background:var(--paper);font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:4px 9px;color:var(--ink)}
+  .tag.out{background:var(--ink);color:var(--ivory)}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2;cursor:pointer}
   .card .desc{font-size:13px;color:var(--muted);margin:4px 0 8px;min-height:40px}
-  .card .price{font-size:15px;font-weight:400;margin-bottom:12px}
-  .sizes{display:flex;gap:6px;margin-bottom:12px}
-  .sizes button{width:38px;height:34px;background:none;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .price{font-size:15px;font-weight:400;margin-bottom:12px}
+  .sizes{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .sizes button{width:40px;height:36px;background:none;border:1px solid var(--line);font-size:12px;color:var(--muted);position:relative}
   .sizes button.on{border-color:var(--ink);background:var(--ink);color:var(--ivory)}
+  .sizes button:disabled{color:#c9c1b5;cursor:not-allowed;background:linear-gradient(to top right,transparent 47%,#d8d0c4 49%,#d8d0c4 51%,transparent 53%)}
   .add{background:none;border:1px solid var(--ink);padding:11px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:auto}
   .add:hover{background:var(--ink);color:var(--ivory)}
+  .add:disabled{opacity:.4;cursor:not-allowed;background:none;color:var(--ink)}
 
-  /* Cómo comprar */
+  .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about .section{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about p{color:var(--muted);margin-top:18px;max-width:520px}
+  .about ul{list-style:none;margin-top:24px}
+  .about li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+  .about li b{font-family:var(--serif);font-weight:500;font-size:18px;margin-right:8px}
+
   .how{background:var(--ink);color:var(--ivory)}
-  .how .section h2{font-family:var(--serif);font-weight:400;font-size:44px;margin-bottom:40px}
+  .how h2{margin-bottom:40px}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
   .steps div{border-top:1px solid #4a443d;padding-top:18px}
   .steps b{font-family:var(--serif);font-size:38px;font-weight:400;color:var(--gold);display:block;line-height:1}
   .steps h4{font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px}
   .steps p{font-size:14px;color:#b9b0a4}
 
-  footer{text-align:center;padding:50px 24px;font-size:13px;color:var(--muted)}
-  footer .logo{display:block;margin-bottom:10px;font-size:24px}
+  .faq{max-width:820px}
+  .faq h2{margin-bottom:28px}
+  details{border-top:1px solid var(--line);padding:18px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-family:var(--serif);font-size:21px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--sans);font-weight:300;color:var(--muted)}
+  details[open] summary::after{content:"−"}
+  details p, details li{color:var(--muted);font-size:14px;margin-top:10px}
+  details ul{padding-left:18px}
 
-  /* Carrito */
+  .contact{background:var(--paper);border-top:1px solid var(--line)}
+  .contact .section{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-top:60px;padding-bottom:60px}
+  .contact h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:400}
+  .contact p,.contact a{font-size:15px}
+
+  footer{text-align:center;padding:40px 24px 90px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  footer .logo{justify-content:center;margin-bottom:10px;font-size:24px}
+  footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  /* Ventanas emergentes */
   .overlay{position:fixed;inset:0;background:rgba(26,24,21,.45);opacity:0;pointer-events:none;transition:.3s;z-index:40}
   .overlay.open{opacity:1;pointer-events:auto}
+  .modal{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.25s}
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal-box{background:var(--paper);width:min(980px,100%);max-height:92vh;overflow-y:auto;position:relative}
+  .modal-box.narrow{width:min(640px,100%);padding:36px}
+  .modal-box .x{position:absolute;top:10px;right:14px;z-index:2}
+  .x{background:none;border:none;font-size:28px;line-height:1;color:var(--muted)}
+  .pd{display:grid;grid-template-columns:1.1fr 1fr}
+  .pd-gallery .main{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .pd-gallery .main img{width:100%;height:100%;object-fit:cover}
+  .pd-gallery .main svg{width:68%}
+  .thumbs{display:flex;gap:8px;padding:10px}
+  .thumbs button{width:60px;height:76px;border:1px solid var(--line);padding:0;overflow:hidden;background:none}
+  .thumbs button.on{border-color:var(--ink)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .pd-info{padding:40px 36px}
+  .pd-info h3{font-family:var(--serif);font-size:36px;font-weight:400;line-height:1.1;margin:6px 0 10px}
+  .pd-info .price{font-size:18px}
+  .pd-info p.d{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .pd-info dl{font-size:13px;margin:18px 0;border-top:1px solid var(--line)}
+  .pd-info dl div{display:grid;grid-template-columns:110px 1fr;padding:10px 0;border-bottom:1px solid var(--line)}
+  .pd-info dt{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px;padding-top:2px}
+  .pd-info .add{width:100%;margin-top:6px}
+  .swatches{display:flex;gap:10px;margin:2px 0 18px}
+  .swatches button{width:30px;height:30px;border-radius:50%;border:1px solid #cfc6b8;outline-offset:3px}
+  .swatches button.on{outline:1px solid var(--ink)}
+  .combo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .combo select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px;color:var(--ink)}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  table.sz{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 8px}
+  table.sz th,table.sz td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center}
+  table.sz th{font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  table.sz td:first-child,table.sz th:first-child{text-align:left}
+  .modal-box h3.t{font-family:var(--serif);font-size:32px;font-weight:400;margin-bottom:6px}
+  .small{font-size:12px;color:var(--muted)}
+  .policy h4{font-family:var(--serif);font-size:20px;font-weight:500;margin:18px 0 4px}
+  .policy p,.policy li{font-size:14px;color:var(--muted);margin-top:6px}
+  .policy ul{padding-left:18px}
+
+  /* Bolsa */
   .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
   .drawer.open{transform:none}
   .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
   .drawer-head h3{font-family:var(--serif);font-weight:500;font-size:26px}
-  .x{background:none;border:none;font-size:26px;line-height:1;color:var(--muted)}
   .drawer-body{flex:1;overflow-y:auto;padding:20px 24px}
   .empty{color:var(--muted);text-align:center;margin-top:60px}
   .line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-  .line .thumb{width:64px;height:80px;display:flex;align-items:center;justify-content:center}
+  .line .thumb{width:64px;height:80px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .line .thumb svg{width:80%}
   .line .thumb img{width:100%;height:100%;object-fit:cover}
   .line h5{font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.2}
@@ -106,89 +191,133 @@
   .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
   .qty button{width:26px;height:26px;border:1px solid var(--line);background:none}
   .remove{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;margin-top:4px}
-  .drawer-foot{border-top:1px solid var(--line);padding:20px 24px}
-  .total{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
-  .total b{font-weight:500}
-  .note{font-size:12px;color:var(--muted);margin-bottom:14px}
-  .full{width:100%;text-align:center}
-  form.checkout{display:none;margin-top:4px}
+  .drawer-foot{border-top:1px solid var(--line);padding:18px 24px}
+  .total{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;color:var(--muted)}
+  .total.big{font-size:17px;color:var(--ink);margin-top:6px}
+  .total.big b{font-weight:500}
+  .note{font-size:12px;color:var(--muted);margin:8px 0 14px}
+  .full{width:100%}
+  form.checkout{display:none}
   form.checkout.show{display:block}
   form.checkout label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
-  form.checkout input, form.checkout select, form.checkout textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px}
-  .wa{background:var(--wa);border-color:var(--wa);margin-top:16px}
+  form.checkout input, form.checkout select, form.checkout textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:14px;color:var(--ink)}
+  form.checkout label.check{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13px;margin-top:16px}
+  form.checkout label.check input{width:auto;margin-top:4px}
+  .wa{background:var(--wa);border-color:var(--wa)}
   .wa:hover{background:#17733e;color:#fff;border-color:#17733e}
-
-  /* Pantalla de pago Bre-B */
   .paybox{display:none;text-align:center}
   .paybox.show{display:block}
   .paybox h4{font-family:var(--serif);font-size:26px;font-weight:500;margin:10px 0}
   .paybox .key{background:#fff;border:1px dashed var(--gold);padding:16px;margin:16px 0;font-size:20px;letter-spacing:.06em}
   .paybox .key small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .paybox img{max-width:200px;margin:8px auto;display:block}
+  .paybox img{width:180px;max-width:60%;margin:8px auto;display:block;image-rendering:pixelated;border:8px solid #fff}
   .paybox p{font-size:14px;color:var(--muted)}
+  .price-note{font-size:12px;color:var(--muted)}
+  .price-alt{font-size:12px;color:var(--muted);margin:-8px 0 12px}
+  .order-num{font-size:14px;color:var(--muted);margin-top:6px}
+  .order-num b{color:var(--ink);font-weight:500;letter-spacing:.05em}
+  .proof{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .proof label.btn{cursor:pointer}
   .copy{background:none;border:1px solid var(--ink);padding:8px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 
-  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--ivory);padding:12px 24px;font-size:13px;transition:transform .3s;z-index:60}
-  .toast.show{transform:translate(-50%,0)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:var(--ivory);padding:12px 24px;font-size:13px;transition:transform .3s,opacity .3s;z-index:60;opacity:0;visibility:hidden;max-width:90vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
   @media (max-width:900px){
-    .hero{grid-template-columns:1fr;padding-top:50px}
-    .hero-art{max-width:420px}
+    .hero{gap:28px;padding:50px 24px 60px}
     .grid{grid-template-columns:repeat(2,1fr);gap:18px}
     .steps{grid-template-columns:repeat(2,1fr)}
     .nav-links{display:none}
+    .about .section{grid-template-columns:1fr;gap:20px}
+    .pd-info{padding:28px 24px}
+    .modal{padding:0;align-items:flex-end}
+    .modal-box{max-height:94vh}
+    .modal-box.narrow{padding:28px 22px}
+    .contact .section{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    #qrBox{display:none!important}
+    .pd{grid-template-columns:1fr}
+    .pd-gallery .main{aspect-ratio:4/5}
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    .hero-art{width:100%;max-width:460px;margin:0 auto}
   }
   @media (max-width:520px){
     .perks div{grid-template-columns:1fr;gap:12px}
     .steps{grid-template-columns:1fr}
-    .logo{font-size:24px}
-    .btn.ghost{margin:10px 0 0}
+    .logo{font-size:22px;gap:8px}
+    .logo img{width:28px;height:28px}
+    .hero-btns .btn{flex:1 1 140px;padding:14px 16px}
+    .section h2{font-size:36px}
+    .card .desc{display:none}
+    .filters button{padding:7px 11px;font-size:11px;letter-spacing:.08em}
+    .card .sizes{gap:4px}
+    .card .sizes button{width:32px;height:32px;font-size:11px}
+    .add{font-size:11px;letter-spacing:.08em;padding:10px 6px}
   }
 </style>
 </head>
 <body>
 
-<div class="announce">Envíos a toda Colombia · Paga sin comisiones con Bre-B</div>
+<div class="announce" id="announce">Envío incluido a toda Colombia · Paga sin comisiones con Bre-B</div>
 
 <header>
   <nav class="nav">
-    <a href="#" class="logo">Bellmoire</a>
+    <a href="#" class="logo"><img src="favicon.svg" alt="">Bellmoire</a>
     <div class="nav-links">
       <a href="#coleccion" data-go="blazer">Blazers</a>
       <a href="#coleccion" data-go="gaban">Gabanes</a>
-      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#coleccion" data-go="traje">Trajes</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#ayuda">Ayuda</a>
     </div>
-    <button class="cart-btn" id="openCart">Bolsa <span class="count" id="count">0</span></button>
+    <button class="cart-btn" id="openCart" aria-label="Abrir bolsa de compras">Bolsa <span class="count" id="count">0</span></button>
   </nav>
 </header>
 
+<main>
 <section class="hero">
   <div>
     <div class="eyebrow">Colección de temporada</div>
     <h1>Elegancia que se <em>lleva puesta</em></h1>
-    <p>Blazers y gabanes de corte impecable, pensados para la oficina, una cena o cualquier día en que quieras verte bien sin esfuerzo.</p>
-    <a href="#coleccion" class="btn">Ver colección</a>
-    <a href="#como-comprar" class="btn ghost">Cómo comprar</a>
+    <p>Blazers, gabanes y trajes de corte impecable, pensados para la oficina, una cena o cualquier día en que quieras verte bien sin esfuerzo.</p>
+    <div class="hero-btns"><a href="#coleccion" class="btn">Ver colección</a><a href="#como-comprar" class="btn ghost">Cómo comprar</a></div>
   </div>
-  <div class="hero-art" id="heroArt"><span>Gabán de lana · camel</span></div>
+  <div class="hero-art" id="heroArt"><img src="fotos/blazer-beige-1.jpg" alt="Blazer slim fit beige Bellmoire"></div>
 </section>
 
 <div class="perks"><div>
   <p><b>Pago sin comisión</b>Transfiere con Bre-B desde cualquier banco o Nequi</p>
-  <p><b>Envíos nacionales</b>Despachamos a toda Colombia</p>
+  <p><b>Envío incluido</b>El precio ya trae el envío a toda Colombia</p>
+  <p><b>Drill premium</b>97% algodón con elastano: fresco y cómodo</p>
 </div></div>
 
 <section class="section" id="coleccion">
   <div class="section-head">
-    <h2>La colección</h2>
-    <div class="filters" id="filters">
-      <button class="on" data-f="all">Todo</button>
-      <button data-f="blazer">Blazers</button>
-      <button data-f="gaban">Gabanes</button>
+    <div>
+      <h2>La colección</h2>
     </div>
+    <div class="filters" id="filters"></div>
   </div>
   <div class="grid" id="grid"></div>
 </section>
+
+<div class="about" id="nosotros">
+  <section class="section">
+    <div>
+      <div class="eyebrow">Sobre nosotros</div>
+      <h2>Prendas para quienes cuidan los detalles</h2>
+      <p>Bellmoire nace en Bogotá con una idea sencilla: que vestir bien no sea complicado. Escogemos cada prenda por su corte, su tela y sus acabados, para que te acompañe muchas temporadas.</p>
+      <p>Somos una tienda pequeña y te atendemos de forma personal por WhatsApp, desde que escoges tu prenda hasta que la recibes en tu casa.</p>
+    </div>
+    <ul>
+      <li><b>Corte</b>Siluetas clásicas que favorecen y no pasan de moda.</li>
+      <li><b>Tela</b>Drill premium de 97% algodón y 3% elastano: suave, fresco, con elasticidad y una caída que se ve elegante desde el primer día.</li>
+      <li><b>Color</b>Colores para combinar con todo: del negro clásico al rojo que no pasa desapercibido.</li>
+      <li><b>Atención</b>Una persona real te responde y te acompaña en tu compra.</li>
+    </ul>
+  </section>
+</div>
 
 <div class="how" id="como-comprar">
   <section class="section">
@@ -196,164 +325,445 @@
     <div class="steps">
       <div><b>01</b><h4>Elige</h4><p>Escoge tus prendas y tu talla, y agrégalas a la bolsa.</p></div>
       <div><b>02</b><h4>Envía tu pedido</h4><p>Llena tus datos de envío y el pedido nos llega por WhatsApp.</p></div>
-      <div><b>03</b><h4>Paga con Bre-B</h4><p>Transfiere el total a nuestra llave o QR desde tu banco o Nequi, sin costo.</p></div>
+      <div><b>03</b><h4>Paga con Bre-B</h4><p>Transfiere el total desde tu banco o Nequi, sin costo.</p></div>
       <div><b>04</b><h4>Recibe</h4><p>Mándanos el comprobante por WhatsApp y despachamos tu pedido.</p></div>
     </div>
   </section>
 </div>
 
+<section class="section faq" id="ayuda">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿El envío tiene costo? ¿Cuánto se demora?</summary><div id="faqEnvio"></div></details>
+  <details><summary>¿Cómo pago?</summary><p>Con Bre-B: transfieres desde la app de tu banco, Nequi o Daviplata a nuestra llave, sin costo para ti. Despachamos cuando confirmamos el pago.</p></details>
+  <details><summary>¿Cómo sé cuál es mi talla?</summary><p>Nuestros blazers y trajes son de corte slim fit (ajustado). Si estás entre dos tallas o te gusta más holgado, elige la mayor. Si tienes dudas, escríbenos por WhatsApp.</p></details>
+  <details><summary>¿Cómo cuido mi prenda?</summary><p>Lávala a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. No uses blanqueador ni secadora: el calor fuerte daña el elastano. Sécala a la sombra colgada en un gancho y plánchala a temperatura media por el revés. Así conserva su color y su forma por mucho más tiempo.</p></details>
+  <details><summary>¿Tienen tienda física?</summary><p>Por ahora vendemos solo en línea y despachamos desde Bogotá.</p></details>
+</section>
+</main>
+
+<div class="contact" id="contacto">
+  <section class="section">
+    <div><h4>WhatsApp</h4><p><a href="#" class="waLink" id="waText"></a></p></div>
+    <div><h4>Horario de atención</h4><p id="horario"></p></div>
+    <div id="igBox"><h4>Instagram</h4><p><a href="#" id="igLink" target="_blank" rel="noopener"></a></p></div>
+  </section>
+</div>
+
 <footer>
-  <span class="logo">Bellmoire</span>
-  <p>Bogotá, Colombia · <a href="#" id="waFooter">Escríbenos por WhatsApp</a></p>
+  <span class="logo"><img src="favicon.svg" alt="">Bellmoire</span>
+  <nav>
+    <button class="linkish" data-open="envios">Envíos</button>
+    <button class="linkish" data-open="cambios">Devoluciones y garantía</button>
+    <button class="linkish" data-open="privacidad">Política de privacidad</button>
+    <button class="linkish" data-open="terminos">Términos y condiciones</button>
+  </nav>
+  <p>© <span id="year"></span> Bellmoire · Bogotá, Colombia</p>
 </footer>
 
-<!-- Carrito -->
+<a class="wa-float waLink" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.7 10.1 5 16 5s10.6 4.7 10.6 10.6S21.9 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<!-- Ventana genérica -->
 <div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox"><button class="x" id="closeModal" aria-label="Cerrar">×</button><div id="modalContent"></div></div>
+</div>
+
+<!-- Bolsa -->
 <aside class="drawer" id="drawer" aria-label="Bolsa de compras">
   <div class="drawer-head"><h3 id="drawerTitle">Tu bolsa</h3><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
-  <div class="drawer-body" id="drawerBody">
+  <div class="drawer-body">
     <div id="lines"></div>
-    <form class="checkout" id="checkout">
+    <form class="checkout" id="checkout" novalidate>
       <label for="cName">Nombre completo</label>
       <input id="cName" required autocomplete="name">
       <label for="cPhone">Celular</label>
       <input id="cPhone" required inputmode="tel" autocomplete="tel">
-      <label for="cCity">Ciudad</label>
+      <label for="cZona">¿A dónde enviamos?</label>
+      <select id="cZona" required></select>
+      <label for="cCity">Ciudad o municipio</label>
       <input id="cCity" required autocomplete="address-level2">
       <label for="cAddr">Dirección de envío</label>
-      <input id="cAddr" required autocomplete="street-address">
+      <input id="cAddr" required autocomplete="street-address" placeholder="Calle, número, barrio, apto">
       <label for="cNote">Nota (opcional)</label>
-      <textarea id="cNote" rows="2" placeholder="Ej: me gustaría confirmar la talla"></textarea>
+      <textarea id="cNote" rows="2"></textarea>
+      <label class="check"><input type="checkbox" id="cData" required> <span>Acepto la <button type="button" class="linkish" data-open="privacidad" style="font-size:13px">política de tratamiento de datos</button> de Bellmoire.</span></label>
     </form>
     <div class="paybox" id="paybox">
       <div class="eyebrow" style="margin:20px 0 0">Último paso</div>
+      <p class="order-num">Pedido <b id="orderNum"></b></p>
       <h4>Paga con Bre-B</h4>
-      <p>Transfiere <b id="payTotal"></b> desde tu banco o Nequi a esta llave:</p>
-      <div class="key"><small id="keyLabel"></small><span id="keyValue"></span></div>
+      <p id="payText"></p>
+      <div class="key" id="keyBox"><small id="keyLabel"></small><span id="keyValue"></span></div>
       <button class="copy" id="copyKey">Copiar llave</button>
-      <img id="qrImg" alt="Código QR Bre-B de Bellmoire" hidden>
-      <p style="margin-top:16px">Ya te abrimos WhatsApp con tu pedido. Envíanos ahí el comprobante y despachamos.</p>
-      <button class="btn full" id="done" style="margin-top:18px">Listo</button>
+      <div id="qrBox" hidden><p class="small" style="margin-top:14px">¿Estás comprando desde el computador? Escanea este QR con la app de tu banco o Nequi:</p><img id="qrImg" alt="Código QR Bre-B de Bellmoire"></div>
+      <p style="margin-top:16px">Ya te abrimos WhatsApp con tu pedido. Cuando pagues, envíanos el comprobante y despachamos.</p>
+      <div class="proof">
+        <label class="btn full wa" id="shareProofBtn" hidden>Adjuntar foto del comprobante<input type="file" id="proofFile" accept="image/*,application/pdf" hidden></label>
+        <a class="btn full wa" id="sendProof" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
+        <p class="small" id="proofHelp"></p>
+      </div>
+      <button class="linkish" id="done" style="margin-top:14px">Terminar y vaciar la bolsa</button>
     </div>
   </div>
   <div class="drawer-foot" id="drawerFoot">
-    <div class="total"><span>Total</span><b id="total">$0</b></div>
-    <p class="note">El envío se confirma por WhatsApp según tu ciudad.</p>
+    <div class="total"><span>Destino</span><span id="subtotal"></span></div>
+    <div class="total"><span>Envío</span><span id="shipping">Se calcula al elegir el destino</span></div>
+    <div class="total big"><span>Total</span><b id="total">$0</b></div>
+    <p class="note" id="freeNote"></p>
     <button class="btn full" id="toCheckout">Continuar</button>
     <button class="btn full wa" id="sendOrder" hidden>Enviar pedido por WhatsApp</button>
+    <button class="linkish full" id="backToBag" hidden style="margin-top:10px">Volver a la bolsa</button>
   </div>
 </aside>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ============================================================
-   CONFIGURACIÓN DE LA TIENDA — cambia solo esta parte
-   ============================================================ */
+/* ==================================================================
+   CONFIGURACIÓN DE LA TIENDA — lo que dice PENDIENTE hay que llenarlo
+   ================================================================== */
 const CONFIG = {
-  whatsapp: "573134929595",          // Tu número con 57 adelante, sin espacios ni +
-  llaveBreB: "",                     // Tu llave Bre-B (celular, cédula, correo o alfanumérica). Vacía = se envía por WhatsApp
-  tipoLlave: "Llave Bre-B",          // Texto que se ve encima de la llave
-  qrImagen: "",                      // Opcional: nombre del archivo del QR, ej. "qr-breb.png"
+  whatsapp: "573134929595",            // Número con 57 adelante, sin espacios ni +
+  llaveBreB: "0094082495",             // Llave Bre-B (Nequi Negocios)
+  tipoLlave: "Llave Bre-B · Nequi Negocios · a nombre de Bellmoire",
+  qrImagen: "fotos/qr-breb.png",       // QR Bre-B para pagar desde otro dispositivo
+  instagram: "",                       // PENDIENTE: usuario sin @, ej. "bellmoire.co". Vacío = no se muestra
+  correo: "",                          // PENDIENTE: correo para temas de datos personales
+  horario: "Siempre abierto",
+  envio: {                             // El envío va INCLUIDO en el precio de cada prenda
+    bogota:   { tiempo: "1 a 2 días hábiles" },
+    nacional: { tiempo: "3 a 5 días hábiles" },
+  },
+
 };
 
-/* Productos: para poner foto real, escribe el archivo en "foto", ej. foto: "fotos/blazer-negro.jpg" */
+/* Trajes: colores y tallas que el cliente puede escoger (confirmados) */
+const TRAJE = {
+  coloresBlazer: ["Negro","Blanco","Beige","Azul","Rojo","Vino","Rosado","Gris oscuro","Gris claro"],
+  coloresPantalon: ["Negro","Beige","Blanco","Azul"],
+  tallasPantalon: ["28","30","32","34","36"],
+};
+
+/* Productos. Para fotos reales: fotos: ["fotos/b1-frente.jpg", "fotos/b1-espalda.jpg"]
+   agotadas: tallas sin existencias, ej. ["XL"]                                      */
 const PRODUCTOS = [
-  {id:"b1", tipo:"blazer", nombre:"Blazer Cruzado Noir",   precio:349000, color:"#24221f", fondo:"#e4ddd2", desc:"Doble botonadura, solapa en pico. Lana fría.", tallas:["S","M","L","XL"], etiqueta:"Más vendido", foto:""},
-  {id:"b2", tipo:"blazer", nombre:"Blazer Lino Arena",     precio:289000, color:"#cbb795", fondo:"#efe9df", desc:"Lino ligero, ideal para clima templado.",      tallas:["S","M","L","XL"], etiqueta:"", foto:""},
-  {id:"b3", tipo:"blazer", nombre:"Blazer Tweed Camel",    precio:329000, color:"#a67c4e", fondo:"#e8dfd1", desc:"Tweed suave con forro satinado.",              tallas:["S","M","L"],      etiqueta:"Nuevo", foto:""},
-  {id:"b4", tipo:"blazer", nombre:"Blazer Terciopelo Vino",precio:369000, color:"#5b1f2a", fondo:"#eadfd8", desc:"Terciopelo para ocasiones especiales.",        tallas:["S","M","L","XL"], etiqueta:"", foto:""},
-  {id:"g1", tipo:"gaban",  nombre:"Gabán Lana Camel",      precio:529000, color:"#b08556", fondo:"#ebe2d4", desc:"Largo a la rodilla, mezcla de lana.",          tallas:["S","M","L","XL"], etiqueta:"Nuevo", foto:""},
-  {id:"g2", tipo:"gaban",  nombre:"Gabán Largo Noir",      precio:559000, color:"#1f1d1b", fondo:"#e2dcd3", desc:"Corte recto, cuello sastre, bolsillos ocultos.",tallas:["S","M","L","XL"], etiqueta:"", foto:""},
-  {id:"g3", tipo:"gaban",  nombre:"Gabán Cruzado Gris",    precio:499000, color:"#6f6d6a", fondo:"#e6e2dc", desc:"Paño grueso, doble botonadura.",              tallas:["M","L","XL"],     etiqueta:"", foto:""},
-  {id:"g4", tipo:"gaban",  nombre:"Trench Clásico Beige",  precio:459000, color:"#c9b28a", fondo:"#eee8dd", desc:"Gabardina con cinturón, repele el agua.",     tallas:["S","M","L","XL"], etiqueta:"Edición limitada", foto:""},
+  {id:"blazer-negro", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Negro", colorNombre:"Negro", hex:"#1d1c1a", precio:98000, precioNacional:110000, color:"#1d1c1a", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-negro-1.jpg","fotos/blazer-negro-2.jpg","fotos/blazer-negro-3.jpg"]},
+  {id:"blazer-beige", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Beige", colorNombre:"Beige", hex:"#cbb8a3", precio:98000, precioNacional:110000, color:"#cbb8a3", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-beige-1.jpg","fotos/blazer-beige-2.jpg","fotos/blazer-beige-3.jpg"]},
+  {id:"blazer-azul", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Azul", colorNombre:"Azul", hex:"#22386b", precio:98000, precioNacional:110000, color:"#22386b", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-azul-1.jpg","fotos/blazer-azul-2.jpg","fotos/blazer-azul-3.jpg"]},
+  {id:"blazer-rojo", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Rojo", colorNombre:"Rojo", hex:"#b3141c", precio:98000, precioNacional:110000, color:"#b3141c", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-rojo-1.jpg","fotos/blazer-rojo-2.jpg","fotos/blazer-rojo-3.jpg"]},
+  {id:"blazer-vino", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Vino", colorNombre:"Vino", hex:"#6b1a2a", precio:98000, precioNacional:110000, color:"#6b1a2a", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-vino-1.jpg","fotos/blazer-vino-2.jpg","fotos/blazer-vino-3.jpg"]},
+  {id:"blazer-blanco", tipo:"blazer", modelo:"blazer-slim", nombre:"Blazer Slim Blanco", colorNombre:"Blanco", hex:"#f4f2ee", precio:98000, precioNacional:110000, color:"#f4f2ee", fondo:"#ece6dc",
+   desc:"Corte slim fit, un botón, solapa de muesca y bolsillo de pecho. Confeccionado en drill premium de algodón con elastano.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/blazer-blanco-1.jpg","fotos/blazer-blanco-2.jpg","fotos/blazer-blanco-3.jpg"]},
+  /* GABANES — dibujos y precios de EJEMPLO hasta tener fotos y precios reales */
+  {id:"gaban-camel", tipo:"gaban", modelo:"gaban-clasico", nombre:"Gabán Clásico Camel", colorNombre:"Camel", hex:"#b08556", precio:189000, precioNacional:201000, color:"#b08556", fondo:"#ebe2d4",
+   desc:"Largo a la rodilla, cuello sastre y bolsillos laterales.", tela:"Por confirmar", cuidados:"Por confirmar",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:[]},
+  {id:"gaban-negro", tipo:"gaban", modelo:"gaban-clasico", nombre:"Gabán Clásico Negro", colorNombre:"Negro", hex:"#1f1d1b", precio:189000, precioNacional:201000, color:"#1f1d1b", fondo:"#e2dcd3",
+   desc:"Largo a la rodilla, cuello sastre y bolsillos laterales.", tela:"Por confirmar", cuidados:"Por confirmar",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:[]},
+  {id:"gaban-gris", tipo:"gaban", modelo:"gaban-clasico", nombre:"Gabán Clásico Gris", colorNombre:"Gris", hex:"#6f6d6a", precio:189000, precioNacional:201000, color:"#6f6d6a", fondo:"#e6e2dc",
+   desc:"Largo a la rodilla, cuello sastre y bolsillos laterales.", tela:"Por confirmar", cuidados:"Por confirmar",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:[]},
+  /* TRAJES (blazer + pantalón) — cada combinación de las fotos es un "look" */
+  {id:"traje-blanco-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Blanco + Pantalón Negro", blazerColor:"Blanco", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-blanco-negro-1.jpg"]},
+  {id:"traje-negro-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Negro + Pantalón Negro", blazerColor:"Negro", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-negro-negro-1.jpg","fotos/traje-negro-negro-2.jpg"]},
+  {id:"traje-azul-azul", tipo:"traje", modelo:"traje", nombre:"Blazer Azul + Pantalón Azul", blazerColor:"Azul", pantColor:"Azul", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-azul-azul-1.jpg"]},
+  {id:"traje-beige-beige", tipo:"traje", modelo:"traje", nombre:"Blazer Beige + Pantalón Beige", blazerColor:"Beige", pantColor:"Beige", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-beige-beige-1.jpg"]},
+  {id:"traje-azul-beige", tipo:"traje", modelo:"traje", nombre:"Blazer Azul + Pantalón Beige", blazerColor:"Azul", pantColor:"Beige", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-azul-beige-1.jpg"]},
+  {id:"traje-rojo-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Rojo + Pantalón Negro", blazerColor:"Rojo", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-rojo-negro-1.jpg"]},
+  {id:"traje-beige-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Beige + Pantalón Negro", blazerColor:"Beige", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-beige-negro-1.jpg","fotos/traje-beige-negro-2.jpg"]},
+  {id:"traje-blanco-beige", tipo:"traje", modelo:"traje", nombre:"Blazer Blanco + Pantalón Beige", blazerColor:"Blanco", pantColor:"Beige", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-blanco-beige-1.jpg"]},
+  {id:"traje-negro-blanco", tipo:"traje", modelo:"traje", nombre:"Blazer Negro + Pantalón Blanco", blazerColor:"Negro", pantColor:"Blanco", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-negro-blanco-1.jpg"]},
+  {id:"traje-negro-beige", tipo:"traje", modelo:"traje", nombre:"Blazer Negro + Pantalón Beige", blazerColor:"Negro", pantColor:"Beige", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-negro-beige-1.jpg"]},
+  {id:"traje-vino-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Vino + Pantalón Negro", blazerColor:"Vino", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-vino-negro-1.jpg"]},
+  {id:"traje-rosado-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Rosado + Pantalón Negro", blazerColor:"Rosado", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-rosado-negro-1.jpg"]},
+  {id:"traje-grisoscuro-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Gris oscuro + Pantalón Negro", blazerColor:"Gris oscuro", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-grisoscuro-negro-1.jpg"]},
+  {id:"traje-grisclaro-negro", tipo:"traje", modelo:"traje", nombre:"Blazer Gris claro + Pantalón Negro", blazerColor:"Gris claro", pantColor:"Negro", precio:149000, precioNacional:160000, fondo:"#e7e5e2",
+   desc:"Traje de dos piezas: blazer slim fit y pantalón en drill premium de algodón con elastano. Puedes cambiar los colores del blazer y del pantalón al elegir.", tela:"Drill premium · 97% algodón y 3% elastano", cuidados:"Lavar a mano o en ciclo delicado con agua fría, por el revés y con colores parecidos. Sin blanqueador ni secadora. Secar a la sombra colgado en gancho y planchar a temperatura media por el revés.",
+   tallas:["S","M","L","XL"], agotadas:[], etiqueta:"", fotos:["fotos/traje-grisclaro-negro-1.jpg"]},
 ];
-/* ============================================================ */
+
+/* ================================================================== */
 
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const pesos = n => "$" + n.toLocaleString("es-CO");
+const prod = id => PRODUCTOS.find(p => p.id===id);
+const waURL = txt => `https://wa.me/${CONFIG.whatsapp}${txt?`?text=${encodeURIComponent(txt)}`:""}`;
 
-/* Dibujo simple de la prenda (se usa mientras no haya foto) */
+/* Dibujo de la prenda mientras no haya foto */
 function prenda(tipo, color){
-  const largo = tipo === "gaban" ? 300 : 200;
-  const l = largo, btn = tipo === "gaban" ? [150,190,230] : [140,170];
   const dark = "rgba(0,0,0,.22)";
-  return `<svg viewBox="0 0 240 ${l+40}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M86 14 L120 30 L154 14 L196 34 L226 ${l*0.75} L206 ${l*0.78} L194 90 L194 ${l+20} L46 ${l+20} L46 90 L34 ${l*0.78} L14 ${l*0.75} L44 34 Z" fill="${color}"/>
-    <path d="M86 14 L120 30 L154 14 L148 24 L120 ${tipo==='gaban'?130:110} L92 24 Z" fill="#f4efe7"/>
-    <path d="M92 24 L120 ${tipo==='gaban'?130:110} L104 ${tipo==='gaban'?90:78} L84 70 L96 52 L80 40 Z" fill="${dark}"/>
-    <path d="M148 24 L120 ${tipo==='gaban'?130:110} L136 ${tipo==='gaban'?90:78} L156 70 L144 52 L160 40 Z" fill="${dark}"/>
-    <line x1="120" y1="${tipo==='gaban'?130:110}" x2="120" y2="${l+20}" stroke="${dark}" stroke-width="2"/>
+  const saco = (l, g) => {
+    const btn = g ? [150,190,230] : [140,170], v = g ? 130 : 110, w = g ? 90 : 78;
+    return `<path d="M86 14 L120 30 L154 14 L196 34 L226 ${l*0.75} L206 ${l*0.78} L194 90 L194 ${l+20} L46 ${l+20} L46 90 L34 ${l*0.78} L14 ${l*0.75} L44 34 Z" fill="${color}"/>
+    <path d="M86 14 L120 30 L154 14 L148 24 L120 ${v} L92 24 Z" fill="#f4efe7"/>
+    ${tipo==="traje"?`<path d="M116 30 L124 30 L127 40 L122 96 L120 102 L118 96 L113 40 Z" fill="#2b2a28"/>`:""}
+    <path d="M92 24 L120 ${v} L104 ${w} L84 70 L96 52 L80 40 Z" fill="${dark}"/>
+    <path d="M148 24 L120 ${v} L136 ${w} L156 70 L144 52 L160 40 Z" fill="${dark}"/>
+    <line x1="120" y1="${v}" x2="120" y2="${l+20}" stroke="${dark}" stroke-width="2"/>
     ${btn.map(y=>`<circle cx="128" cy="${y}" r="4" fill="${dark}"/>`).join("")}
     <rect x="62" y="${l*0.62}" width="34" height="4" fill="${dark}"/>
-    <rect x="144" y="${l*0.62}" width="34" height="4" fill="${dark}"/>
-  </svg>`;
+    <rect x="144" y="${l*0.62}" width="34" height="4" fill="${dark}"/>`;
+  };
+  if (tipo === "traje") {
+    return `<svg viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M56 205 L118 205 L114 410 L76 410 Z" fill="${color}"/>
+      <path d="M122 205 L184 205 L164 410 L126 410 Z" fill="${color}"/>
+      <path d="M118 212 L120 405" stroke="${dark}" stroke-width="2"/>
+      ${saco(200,false)}
+    </svg>`;
+  }
+  const l = tipo === "gaban" ? 300 : 200;
+  return `<svg viewBox="0 0 240 ${l+40}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${saco(l, tipo==="gaban")}</svg>`;
 }
-const imagen = p => p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : prenda(p.tipo, p.color);
+const imagen = (p, i=0) => p.fotos && p.fotos.length ? `<img src="${p.fotos[i]||p.fotos[0]}" alt="${p.nombre}" loading="lazy">` : prenda(p.tipo, p.color);
+const disponibles = p => p.tallas.filter(t => !(p.agotadas||[]).includes(t));
 
-/* Carrito guardado en el navegador del cliente */
+/* Bolsa guardada en el navegador del cliente */
 let carrito = [];
 try { carrito = JSON.parse(localStorage.getItem("bellmoire_bolsa")) || []; } catch(e) {}
+carrito = carrito.filter(i => prod(i.id));
 const guardar = () => { try { localStorage.setItem("bellmoire_bolsa", JSON.stringify(carrito)); } catch(e) {} };
 
-const elegidas = {};
+const elegidas = {}, elegidasP = {};
 let filtro = "all";
 
+function botonesTalla(p){
+  return p.tallas.map(t => {
+    const out = (p.agotadas||[]).includes(t);
+    return `<button data-p="${p.id}" data-t="${t}" class="${elegidas[p.id]===t?'on':''}" ${out?'disabled title="Agotada"':''} aria-label="Talla ${t}${out?' agotada':''}">${t}</button>`;
+  }).join("");
+}
+
+function botonesPantalon(p){
+  return TRAJE.tallasPantalon.map(t => `<button data-pp="${p.id}" data-tp="${t}" class="${elegidasP[p.id]===t?'on':''}" aria-label="Pantalón talla ${t}">${t}</button>`).join("");
+}
+
 function pintarCatalogo(){
-  $("#grid").innerHTML = PRODUCTOS.filter(p => filtro==="all" || p.tipo===filtro).map(p => `
+  $("#grid").innerHTML = PRODUCTOS.filter(p => filtro==="all" || p.tipo===filtro).map(p => {
+    const agotado = !disponibles(p).length;
+    const tag = agotado ? `<span class="tag out">Agotado</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : "";
+    return `
     <article class="card">
-      <div class="img" style="background:${p.fondo}">${p.etiqueta?`<span class="tag">${p.etiqueta}</span>`:""}${imagen(p)}</div>
-      <h3>${p.nombre}</h3>
-      <p class="desc">${p.desc}</p>
-      <p class="price">${pesos(p.precio)}</p>
-      <div class="sizes">${p.tallas.map(t=>`<button data-p="${p.id}" data-t="${t}" class="${elegidas[p.id]===t?'on':''}">${t}</button>`).join("")}</div>
-      <button class="add" data-add="${p.id}">Agregar a la bolsa</button>
-    </article>`).join("");
+      <button class="img" style="background:${p.fondo}" data-ver="${p.id}" aria-label="Ver ${p.nombre}">${tag}${imagen(p)}</button>
+      <h3 data-ver="${p.id}">${p.nombre}</h3>
+      ${p.tipo==="traje" ? "" : `<p class="desc">${p.desc}</p>`}
+      ${preciosHTML(p)}
+      ${p.tipo==="traje" ? `<p class="small" style="margin-bottom:12px">Incluye blazer y pantalón</p>
+      <button class="add" data-ver="${p.id}">Elegir tallas</button>` : `<div class="sizes">${botonesTalla(p)}</div>
+      <button class="add" data-add="${p.id}" ${agotado?'disabled':''}>${agotado?'Agotado':'Agregar a la bolsa'}</button>`}
+    </article>`; }).join("");
 }
 
 function aviso(txt){ const t=$("#toast"); t.textContent=txt; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
 
-$("#grid").addEventListener("click", e => {
-  const s = e.target.closest("[data-t]");
-  if (s){ elegidas[s.dataset.p] = s.dataset.t; pintarCatalogo(); return; }
-  const a = e.target.closest("[data-add]");
-  if (a){
-    const id = a.dataset.add;
-    if (!elegidas[id]) { aviso("Primero elige tu talla"); return; }
-    const ya = carrito.find(i => i.id===id && i.talla===elegidas[id]);
-    ya ? ya.cant++ : carrito.push({id, talla:elegidas[id], cant:1});
-    guardar(); pintarBolsa(); aviso("Agregado a tu bolsa");
+function agregar(id){
+  const p = prod(id);
+  if (!elegidas[id]) { aviso(p.tipo==="traje" ? "Elige la talla del blazer" : "Primero elige tu talla"); return false; }
+  let det = "";
+  if (p.tipo==="traje"){
+    if (!elegidasP[id]) { aviso("Elige la talla del pantalón"); return false; }
+    det = `Blazer ${$("#selB").value.toLowerCase()} talla ${elegidas[id]} + pantalón ${$("#selP").value.toLowerCase()} talla ${elegidasP[id]}`;
   }
+  const ya = carrito.find(i => i.id===id && i.talla===elegidas[id] && (i.det||"")===det);
+  ya ? ya.cant++ : carrito.push({id, talla:elegidas[id], det, cant:1});
+  guardar(); pintarBolsa(); aviso("Agregado a tu bolsa"); return true;
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-t]");
+  if (s && !s.disabled){ elegidas[s.dataset.p] = s.dataset.t; pintarCatalogo(); if ($("#modal").classList.contains("open") && $("#pdSizes")) $("#pdSizes").innerHTML = botonesTalla(prod(s.dataset.p)); return; }
+  const pp = e.target.closest("[data-tp]");
+  if (pp){ elegidasP[pp.dataset.pp] = pp.dataset.tp; $("#pdPants").innerHTML = botonesPantalon(prod(pp.dataset.pp)); return; }
+  const a = e.target.closest("[data-add]");
+  if (a){ const ok = agregar(a.dataset.add); if (ok && a.dataset.close) { cerrarModal(); abrirBolsa(); } return; }
+  const v = e.target.closest("[data-ver]");
+  if (v){ verProducto(v.dataset.ver); return; }
+  const o = e.target.closest("[data-open]");
+  if (o){ e.preventDefault(); abrirInfo(o.dataset.open); return; }
+  const th = e.target.closest("[data-foto]");
+  if (th){ const p = prod(th.dataset.pid); $("#pdMain").innerHTML = imagen(p, +th.dataset.foto); $$(".thumbs button").forEach(b=>b.classList.toggle("on", b===th)); }
 });
 
+const CATEGORIAS = {blazer:"Blazers", gaban:"Gabanes", traje:"Trajes"};
+$("#filters").innerHTML = `<button class="on" data-f="all">Todo</button>` + Object.entries(CATEGORIAS).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
 $("#filters").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   filtro = b.dataset.f;
-  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x===b));
+  $$("#filters button").forEach(x => x.classList.toggle("on", x===b));
   pintarCatalogo();
 });
-document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => {
-  document.querySelector(`#filters [data-f="${a.dataset.go}"]`).click();
-}));
+$$("[data-go]").forEach(a => a.addEventListener("click", () => $(`#filters [data-f="${a.dataset.go}"]`).click()));
 
-const prod = id => PRODUCTOS.find(p => p.id===id);
-const totalBolsa = () => carrito.reduce((s,i) => s + prod(i.id).precio*i.cant, 0);
+/* ---------- Ventanas: producto, guía y políticas ---------- */
+function abrirModal(html, narrow){
+  $("#modalContent").innerHTML = html;
+  $("#modalBox").classList.toggle("narrow", !!narrow);
+  $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.classList.add("lock");
+  $("#modalBox").scrollTop = 0;
+}
+function cerrarModal(){
+  $("#modal").classList.remove("open");
+  if (!$("#drawer").classList.contains("open")) { $("#overlay").classList.remove("open"); document.body.classList.remove("lock"); }
+}
+$("#closeModal").onclick = cerrarModal;
+$("#modal").addEventListener("click", e => { if (e.target.id==="modal") cerrarModal(); });
+
+function verProducto(id){
+  const p = prod(id), n = (p.fotos||[]).length, agotado = !disponibles(p).length;
+  abrirModal(`
+    <div class="pd">
+      <div class="pd-gallery">
+        <div class="main" id="pdMain" style="background:${p.fondo}">${imagen(p)}</div>
+        ${n>1?`<div class="thumbs">${p.fotos.map((f,i)=>`<button data-foto="${i}" data-pid="${p.id}" class="${i?'':'on'}"><img src="${f}" alt=""></button>`).join("")}</div>`:""}
+      </div>
+      <div class="pd-info">
+        <div class="eyebrow" style="margin:0">${{blazer:"Blazer slim fit",gaban:"Gabán",traje:"Traje · blazer + pantalón"}[p.tipo]}</div>
+        <h3>${p.nombre}</h3>
+        ${preciosHTML(p)}
+        <p class="d">${p.desc}</p>
+        ${p.tipo==="traje" ? `
+        <div class="combo">
+          <label><span class="lbl">Color del blazer</span><select id="selB">${TRAJE.coloresBlazer.map(c=>`<option ${c===p.blazerColor?'selected':''}>${c}</option>`).join("")}</select></label>
+          <label><span class="lbl">Color del pantalón</span><select id="selP">${TRAJE.coloresPantalon.map(c=>`<option ${c===p.pantColor?'selected':''}>${c}</option>`).join("")}</select></label>
+        </div>
+        <div class="row"><span class="lbl">Talla del blazer · slim fit</span></div>
+        <div class="sizes" id="pdSizes">${botonesTalla(p)}</div>
+        <div class="row"><span class="lbl">Talla del pantalón</span></div>
+        <div class="sizes" id="pdPants">${botonesPantalon(p)}</div>` : `
+        <div class="row"><span class="lbl">Color: ${p.colorNombre}</span></div>
+        <div class="swatches">${PRODUCTOS.filter(o=>o.modelo===p.modelo).map(o=>`<button data-ver="${o.id}" class="${o.id===p.id?'on':''}" style="background:${o.hex}" title="${o.colorNombre}" aria-label="Color ${o.colorNombre}"></button>`).join("")}</div>
+        <div class="row"><span class="lbl">Talla${p.tipo!=="gaban"?" · corte slim fit (ajustado)":""}</span></div>
+        <div class="sizes" id="pdSizes">${botonesTalla(p)}</div>`}
+        ${(p.agotadas||[]).length && !agotado ? `<p class="small" style="margin-bottom:10px">Talla ${p.agotadas.join(", ")} agotada por ahora.</p>`:""}
+        <button class="add" data-add="${p.id}" data-close="1" ${agotado?'disabled':''}>${agotado?'Agotado':'Agregar a la bolsa'}</button>
+        <dl>
+          <div><dt>Tela</dt><dd>${p.tela}${p.tela.startsWith("Drill") ? `<br><span class="small">Un drill de calidad: suave al tacto, de caída firme y acabado mate. El algodón lo hace fresco y el toque de elastano le da elasticidad, para que te muevas cómodo sin que la prenda pierda su forma.</span>` : ""}</dd></div>
+          <div><dt>Cuidados</dt><dd>${p.cuidados}</dd></div>
+          <div><dt>Envío</dt><dd>${textoEnvioCorto()}</dd></div>
+        </dl>
+        <a class="linkish" href="${waURL(`Hola Bellmoire, tengo una pregunta sobre el ${p.nombre}.`)}" target="_blank" rel="noopener">¿Dudas? Pregúntanos por WhatsApp</a>
+      </div>
+    </div>`);
+}
+
+const zonaActual = () => $("#cZona") && $("#cZona").value === "nacional" ? "nacional" : "bogota";
+const precioDe = (p, z) => (z || zonaActual()) === "nacional" ? p.precioNacional : p.precio;
+const preciosHTML = p => `<p class="price">${pesos(p.precio)} <span class="price-note">en Bogotá</span></p><p class="price-alt">${pesos(p.precioNacional)} resto del país · envío incluido</p>`;
+function textoEnvioCorto(){
+  const e = CONFIG.envio;
+  return `Incluido en el precio. Bogotá: ${e.bogota.tiempo} · Resto del país: ${e.nacional.tiempo}`;
+}
+
+const INFO = {
+  envios: () => `
+    <h3 class="t">Envíos</h3>
+    <div class="policy">
+      <p>Despachamos desde Bogotá a toda Colombia después de confirmar tu pago.</p>
+      <ul>
+        <li><b>El envío va incluido en el precio.</b> Cada prenda muestra su precio para Bogotá y para el resto del país.</li>
+        <li><b>Bogotá:</b> ${CONFIG.envio.bogota.tiempo}.</li>
+        <li><b>Resto del país:</b> ${CONFIG.envio.nacional.tiempo}.</li>
+      </ul>
+      <p>Te enviamos el número de guía por WhatsApp para que sigas tu pedido. Los tiempos son aproximados y pueden variar en temporadas altas o zonas de difícil acceso.</p>
+    </div>`,
+  cambios: () => `
+    <h3 class="t">Devoluciones y garantía</h3>
+    <div class="policy">
+      <h4>Derecho de retracto</h4>
+      <p>Como compraste a distancia, puedes retractarte de tu compra dentro de los 5 días hábiles siguientes a la entrega, según el Estatuto del Consumidor (Ley 1480 de 2011). Devuelves la prenda en las mismas condiciones en que la recibiste y te reintegramos el dinero pagado.</p>
+      <h4>Garantía</h4>
+      <p>Si tu prenda llega con un defecto de fabricación, escríbenos con fotos y la cambiamos o te devolvemos tu dinero.</p>
+      <h4>¿Quién paga el envío?</h4>
+      <p>Si la devolución es por un defecto o un error nuestro, nosotros pagamos el envío. En el retracto, el envío de regreso corre por cuenta del cliente.</p>
+    </div>`,
+  privacidad: () => `
+    <h3 class="t">Política de tratamiento de datos</h3>
+    <div class="policy">
+      <p>En cumplimiento de la Ley 1581 de 2012, Bellmoire informa cómo usa tus datos personales.</p>
+      <h4>Qué datos pedimos</h4>
+      <p>Nombre, celular, ciudad y dirección de envío, solo cuando haces un pedido.</p>
+      <h4>Para qué los usamos</h4>
+      <ul><li>Gestionar y despachar tu pedido.</li><li>Contactarte por WhatsApp sobre tu compra, cambios o garantías.</li></ul>
+      <p>No vendemos ni compartimos tus datos con terceros, salvo con la transportadora para entregar tu pedido.</p>
+      <h4>Tus derechos</h4>
+      <p>Puedes conocer, actualizar, corregir o pedir que borremos tus datos en cualquier momento escribiéndonos por WhatsApp${CONFIG.correo?` o al correo ${CONFIG.correo}`:""}.</p>
+      <p>Esta página guarda tu bolsa de compras solo en tu propio celular o computador para que no la pierdas al recargar.</p>
+    </div>`,
+  terminos: () => `
+    <h3 class="t">Términos y condiciones</h3>
+    <div class="policy">
+      <ul>
+        <li>Los precios están en pesos colombianos e incluyen impuestos. El costo de envío se suma según el destino.</li>
+        <li>El pedido queda confirmado cuando recibimos el pago. Si una talla se agota antes del pago, te avisamos y te ofrecemos otra opción o la devolución de tu dinero.</li>
+        <li>Los colores pueden verse un poco distintos según la pantalla.</li>
+        <li>Para cambios, devoluciones y garantías aplica nuestra política de <button class="linkish" data-open="cambios">devoluciones y garantía</button>.</li>
+      </ul>
+    </div>`,
+};
+function abrirInfo(k){ if (INFO[k]) abrirModal(INFO[k](), true); }
+
+/* ---------- Bolsa y pedido ---------- */
+const totalZona = z => carrito.reduce((s,i) => s + precioDe(prod(i.id), z)*i.cant, 0);
+function pintarTotales(){
+  const elegida = $("#cZona").value;
+  $("#subtotal").textContent = elegida ? (elegida==="nacional" ? "Resto del país" : "Bogotá") : "Escoge en el siguiente paso";
+  $("#shipping").textContent = "Incluido";
+  $("#total").textContent = pesos(totalZona(zonaActual()));
+  $("#freeNote").textContent = !carrito.length ? "" : elegida ? "Precio con envío incluido." : `Total con envío a Bogotá. Fuera de Bogotá: ${pesos(totalZona("nacional"))}.`;
+}
 
 function pintarBolsa(){
   $("#count").textContent = carrito.reduce((s,i)=>s+i.cant,0);
-  $("#total").textContent = pesos(totalBolsa());
-  if (!carrito.length){
-    $("#lines").innerHTML = `<p class="empty">Tu bolsa está vacía.</p>`;
-    $("#toCheckout").disabled = true; $("#toCheckout").style.opacity=.4;
-    return;
-  }
-  $("#toCheckout").disabled = false; $("#toCheckout").style.opacity=1;
+  pintarTotales();
+  $("#toCheckout").disabled = !carrito.length;
+  if (!carrito.length){ $("#lines").innerHTML = `<p class="empty">Tu bolsa está vacía.</p>`; return; }
   $("#lines").innerHTML = carrito.map((i,k) => { const p = prod(i.id); return `
     <div class="line">
       <div class="thumb" style="background:${p.fondo}">${imagen(p)}</div>
-      <div><h5>${p.nombre}</h5><small>Talla ${i.talla} · ${pesos(p.precio)}</small>
-        <div class="qty"><button data-m="${k}">−</button>${i.cant}<button data-pl="${k}">+</button></div></div>
-      <div style="text-align:right"><b style="font-weight:400">${pesos(p.precio*i.cant)}</b><br><button class="remove" data-rm="${k}">Quitar</button></div>
+      <div><h5>${p.nombre}</h5><small>${i.det ? i.det : "Talla "+i.talla} · ${pesos(precioDe(p))}</small>
+        <div class="qty"><button data-m="${k}" aria-label="Quitar uno">−</button>${i.cant}<button data-pl="${k}" aria-label="Agregar uno">+</button></div></div>
+      <div style="text-align:right"><span>${pesos(precioDe(p)*i.cant)}</span><br><button class="remove" data-rm="${k}">Quitar</button></div>
     </div>`; }).join("");
 }
 
@@ -366,51 +776,94 @@ $("#lines").addEventListener("click", e => {
   guardar(); pintarBolsa();
 });
 
-/* Abrir / cerrar bolsa */
-function etapa(n){ // 1 = bolsa, 2 = datos, 3 = pago
-  $("#lines").style.display = n===1 ? "" : "none";
+$("#cZona").innerHTML = `<option value="">Escoge una opción</option>
+  <option value="bogota">Bogotá</option>
+  <option value="nacional">Otra ciudad de Colombia</option>`;
+$("#cZona").addEventListener("change", () => {
+  pintarBolsa();
+  if ($("#cZona").value==="bogota" && !$("#cCity").value) $("#cCity").value = "Bogotá";
+});
+
+function etapa(n){ // 1 bolsa, 2 datos, 3 pago
+  $("#lines").hidden = n!==1;
   $("#checkout").classList.toggle("show", n===2);
   $("#paybox").classList.toggle("show", n===3);
-  $("#drawerFoot").style.display = n===3 ? "none" : "";
+  $("#drawerFoot").hidden = n===3;
   $("#toCheckout").hidden = n!==1;
   $("#sendOrder").hidden = n!==2;
-  $("#drawerTitle").textContent = n===1 ? "Tu bolsa" : n===2 ? "Datos de envío" : "Pago";
+  $("#backToBag").hidden = n!==2;
+  $("#drawerTitle").textContent = ["","Tu bolsa","Datos de envío","Pago"][n];
 }
-const abrir = () => { etapa(1); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); };
-const cerrar = () => { $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); };
-$("#openCart").onclick = abrir; $("#closeCart").onclick = cerrar; $("#overlay").onclick = cerrar;
+function abrirBolsa(){ etapa(1); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); document.body.classList.add("lock"); }
+function cerrarBolsa(){ $("#drawer").classList.remove("open"); if (!$("#modal").classList.contains("open")) { $("#overlay").classList.remove("open"); document.body.classList.remove("lock"); } }
+$("#openCart").onclick = abrirBolsa; $("#closeCart").onclick = cerrarBolsa;
+$("#overlay").onclick = () => { cerrarModal(); cerrarBolsa(); };
+document.addEventListener("keydown", e => { if (e.key==="Escape"){ cerrarModal(); cerrarBolsa(); } });
 $("#toCheckout").onclick = () => etapa(2);
+$("#backToBag").onclick = () => etapa(1);
 
-/* Enviar pedido a WhatsApp y mostrar la llave Bre-B */
 $("#sendOrder").onclick = () => {
   const f = $("#checkout");
-  if (!f.reportValidity()) return;
-  const total = totalBolsa();
-  const lineas = carrito.map(i => { const p=prod(i.id); return `• ${i.cant} x ${p.nombre} (talla ${i.talla}) — ${pesos(p.precio*i.cant)}`; }).join("\n");
+  if (!f.checkValidity()){
+    const bad = f.querySelector(":invalid");
+    aviso(bad.id==="cData" ? "Acepta la política de datos para continuar" : "Completa tus datos de envío");
+    bad.focus(); return;
+  }
+  const z = zonaActual(), total = totalZona(z);
+  const d = new Date(), num = `B-${String(d.getDate()).padStart(2,"0")}${String(d.getMonth()+1).padStart(2,"0")}-${Math.floor(100+Math.random()*900)}`;
+  const lineas = carrito.map(i => { const p=prod(i.id); return `• ${i.cant} x ${p.tipo==="traje" ? "Traje: "+i.det : `${p.nombre} (talla ${i.talla})`} — ${pesos(precioDe(p,z)*i.cant)}`; }).join("\n");
   const nota = $("#cNote").value.trim();
-  const msg = `Hola Bellmoire, quiero hacer este pedido:\n\n${lineas}\n\nTotal: ${pesos(total)}\n\nNombre: ${$("#cName").value}\nCelular: ${$("#cPhone").value}\nCiudad: ${$("#cCity").value}\nDirección: ${$("#cAddr").value}${nota?`\nNota: ${nota}`:""}\n\n${CONFIG.llaveBreB ? `Voy a pagar con Bre-B a la llave ${CONFIG.llaveBreB}.` : "Quiero pagar con Bre-B, ¿me envían la llave?"}`;
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-  $("#payTotal").textContent = pesos(total);
+  const msg = `Hola Bellmoire, quiero hacer este pedido:\n*Pedido #${num}*\n\n${lineas}\n\nTotal: ${pesos(total)} (envío incluido, ${z==="nacional"?"fuera de Bogotá":"Bogotá"})\n\nNombre: ${$("#cName").value}\nCelular: ${$("#cPhone").value}\nCiudad: ${$("#cCity").value}\nDirección: ${$("#cAddr").value}${nota?`\nNota: ${nota}`:""}\n\n${CONFIG.llaveBreB ? `Voy a pagar con Bre-B a la llave ${CONFIG.llaveBreB}.` : "Quiero pagar con Bre-B, ¿me envían la llave?"}`;
+  window.open(waURL(msg), "_blank");
+  ultimoPedido = { num, total, nombre: $("#cName").value, ciudad: $("#cCity").value, dir: $("#cAddr").value };
+  prepararComprobante();
+  $("#payText").innerHTML = CONFIG.llaveBreB
+    ? `Transfiere <b>${pesos(total)}</b> desde tu banco o Nequi a esta llave:`
+    : `Total a pagar: <b>${pesos(total)}</b>. Te enviaremos la llave Bre-B por WhatsApp para que pagues desde tu banco o Nequi, sin costo.`;
   etapa(3);
 };
 
+/* ---------- Comprobante de pago ---------- */
+let ultimoPedido = null;
+const textoComprobante = () => `Hola Bellmoire, este es el comprobante de pago del *Pedido #${ultimoPedido.num}*\nNombre: ${ultimoPedido.nombre}\nTotal pagado: ${pesos(ultimoPedido.total)}\nEnvío a: ${ultimoPedido.dir}, ${ultimoPedido.ciudad}`;
+const puedeCompartirArchivos = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "c.png", { type: "image/png" })] })); } catch(e) { return false; } })();
+function prepararComprobante(){
+  $("#orderNum").textContent = "#" + ultimoPedido.num;
+  $("#sendProof").href = waURL(textoComprobante() + "\n\n(Adjunto la captura del pago)");
+  $("#shareProofBtn").hidden = !puedeCompartirArchivos;
+  $("#sendProof").textContent = puedeCompartirArchivos ? "O escribir por WhatsApp y adjuntarlo allá" : "Ya pagué: enviar comprobante";
+  $("#sendProof").classList.toggle("wa", !puedeCompartirArchivos);
+  $("#sendProof").classList.toggle("ghost", puedeCompartirArchivos);
+  $("#proofHelp").textContent = puedeCompartirArchivos
+    ? "Escoge la captura del pago, elige WhatsApp y luego el chat de Bellmoire."
+    : "Se abre nuestro chat con tu número de pedido; adjunta ahí la captura del pago con el clip de adjuntar.";
+}
+$("#proofFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await navigator.share({ files: [f], text: textoComprobante() }); aviso("¡Gracias! Revisamos tu pago y te confirmamos."); }
+  catch(err){ if (err.name !== "AbortError") { aviso("No se pudo compartir; te abrimos WhatsApp"); window.open($("#sendProof").href, "_blank"); } }
+  e.target.value = "";
+});
+
 $("#keyLabel").textContent = CONFIG.tipoLlave;
 $("#keyValue").textContent = CONFIG.llaveBreB;
-if (!CONFIG.llaveBreB){
-  document.querySelector("#paybox .key").hidden = true;
-  $("#copyKey").hidden = true;
-  $("#paybox p").innerHTML = 'Total a pagar: <b id="payTotal"></b>. Te enviaremos la llave Bre-B por WhatsApp para que pagues desde tu banco o Nequi, sin costo.';
-}
-if (CONFIG.qrImagen){ $("#qrImg").src = CONFIG.qrImagen; $("#qrImg").hidden = false; }
+$("#keyBox").hidden = $("#copyKey").hidden = !CONFIG.llaveBreB;
+if (CONFIG.qrImagen){ $("#qrImg").src = CONFIG.qrImagen; $("#qrBox").hidden = false; }
 $("#copyKey").onclick = () => {
   (navigator.clipboard ? navigator.clipboard.writeText(CONFIG.llaveBreB) : Promise.reject())
     .then(() => aviso("Llave copiada")).catch(() => aviso("Llave: " + CONFIG.llaveBreB));
 };
-$("#done").onclick = () => { carrito = []; guardar(); pintarBolsa(); f_reset(); cerrar(); aviso("¡Gracias por tu compra!"); };
-function f_reset(){ $("#checkout").reset(); }
+$("#done").onclick = () => { carrito = []; guardar(); $("#checkout").reset(); pintarBolsa(); cerrarBolsa(); aviso("¡Gracias por tu compra!"); };
 
-$("#waFooter").href = `https://wa.me/${CONFIG.whatsapp}`;
-$("#heroArt").insertAdjacentHTML("afterbegin", prenda("gaban", "#b08556"));
+/* ---------- Textos que salen de la configuración ---------- */
+$$(".waLink").forEach(a => { a.href = waURL(); a.target = "_blank"; a.rel = "noopener"; });
+$("#waText").textContent = "+57 " + CONFIG.whatsapp.slice(2).replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
+$("#horario").textContent = CONFIG.horario;
+if (CONFIG.instagram){ $("#igLink").href = `https://instagram.com/${CONFIG.instagram}`; $("#igLink").textContent = "@" + CONFIG.instagram; }
+else $("#igBox").hidden = true;
+$("#year").textContent = new Date().getFullYear();
+$("#faqEnvio").innerHTML = `<p>${textoEnvioCorto()}. Te mandamos el número de guía por WhatsApp. <button class="linkish" data-open="envios">Ver política de envíos</button></p>`;
+
 
 pintarCatalogo(); pintarBolsa();
 </script>
