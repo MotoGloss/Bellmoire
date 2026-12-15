@@ -57,6 +57,9 @@
   .hero{position:relative;min-height:min(92vh,900px);min-height:min(92svh,900px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#2a2622}
   .hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
   .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .hero-slides{position:relative;overflow:hidden}
+  .hero-slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+  .hero-slides img.on{opacity:1}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,14,.9) 0%,rgba(20,17,14,.7) 30%,rgba(20,17,14,.3) 55%,rgba(20,17,14,0) 75%)}
   .hero-txt{position:relative;z-index:1;text-align:center;color:var(--ivory);padding:0 24px 64px;max-width:760px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
   .hero .eyebrow{color:#e3c99c}
@@ -251,7 +254,7 @@
     .pd-gallery .main{aspect-ratio:4/5}
     .hero{min-height:calc(100vh - 110px);min-height:calc(100svh - 110px)}
     .hero-bg{grid-template-columns:1fr}
-    .hero-bg img:not(:nth-child(2)){display:none}
+    .hero-bg > img{display:none}
     .hero-bg img{object-position:center 15%}
     .hero-txt{padding-bottom:96px}
   }
@@ -324,7 +327,13 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
     <img data-foto-src="fotos/blazer-negro-1.jpg" alt="">
-    <img data-foto-src="fotos/blazer-beige-1.jpg" alt="">
+    <div class="hero-slides" id="heroSlides">
+      <img data-foto-src="fotos/blazer-beige-1.jpg" alt="" class="on">
+      <img data-foto-src="fotos/blazer-azul-1.jpg" alt="">
+      <img data-foto-src="fotos/blazer-rojo-1.jpg" alt="">
+      <img data-foto-src="fotos/blazer-vino-1.jpg" alt="">
+      <img data-foto-src="fotos/blazer-blanco-1.jpg" alt="">
+    </div>
     <img data-foto-src="fotos/traje-azul-beige-1.jpg" alt="">
   </div>
   <div class="hero-txt">
@@ -949,6 +958,19 @@ else $("#igBox").hidden = true;
 $("#year").textContent = new Date().getFullYear();
 $("#faqEnvio").innerHTML = `<p>${textoEnvioCorto()}. Te mandamos el número de guía por WhatsApp. <button class="linkish" data-open="envios">Ver política de envíos</button></p>`;
 
+
+/* Portada: va cambiando entre las fotos del mismo modelo de pie */
+(() => {
+  const fotos = [...document.querySelectorAll("#heroSlides img")];
+  if (fotos.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    fotos[i].classList.remove("on");
+    i = (i + 1) % fotos.length;
+    fotos[i].classList.add("on");
+  }, 4000);
+})();
 
 pintarCatalogo(); pintarBolsa();
 </script>
