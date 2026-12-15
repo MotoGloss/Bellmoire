@@ -225,6 +225,10 @@
   .order-num b{color:var(--ink);font-weight:500;letter-spacing:.05em}
   .proof{display:flex;flex-direction:column;gap:10px;margin-top:16px}
   .proof label.btn{cursor:pointer}
+  .proof-ready{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:10px;text-align:left}
+  .paybox .proof-ready img{width:52px;height:68px;max-width:none;margin:0;border:0;object-fit:cover;background:var(--ivory);flex-shrink:0}
+  .proof-ready b{display:block;font-weight:500;font-size:14px}
+  .proof-ready .linkish{font-size:12px;padding:0}
   .copy{background:none;border:1px solid var(--ink);padding:8px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 
   .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:var(--ivory);padding:12px 24px;font-size:13px;transition:transform .3s,opacity .3s;z-index:60;opacity:0;visibility:hidden;max-width:90vw;text-align:center}
@@ -445,6 +449,11 @@
       <p style="margin-top:16px">Ya te abrimos WhatsApp con tu pedido. Cuando pagues, envíanos el comprobante y despachamos.</p>
       <div class="proof">
         <label class="btn full wa" id="shareProofBtn" hidden>Adjuntar foto del comprobante<input type="file" id="proofFile" accept="image/*,application/pdf" hidden></label>
+        <div class="proof-ready" id="proofReady" hidden>
+          <img id="proofThumb" alt="Comprobante adjunto">
+          <div><b>Comprobante listo</b><button class="linkish" id="proofChange" type="button">Cambiar foto</button></div>
+        </div>
+        <button class="btn full wa" id="proofSend" type="button" hidden>Enviar comprobante por WhatsApp</button>
         <a class="btn full wa" id="sendProof" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
         <p class="small" id="proofHelp"></p>
       </div>
@@ -883,20 +892,38 @@ const puedeCompartirArchivos = (() => { try { return !!(navigator.canShare && na
 function prepararComprobante(){
   $("#orderNum").textContent = "#" + ultimoPedido.num;
   $("#sendProof").href = waURL(textoComprobante() + "\n\n(Adjunto la captura del pago)");
-  $("#shareProofBtn").hidden = !puedeCompartirArchivos;
+  mostrarComprobante(null);
   $("#sendProof").textContent = puedeCompartirArchivos ? "O escribir por WhatsApp y adjuntarlo allá" : "Ya pagué: enviar comprobante";
   $("#sendProof").classList.toggle("wa", !puedeCompartirArchivos);
   $("#sendProof").classList.toggle("ghost", puedeCompartirArchivos);
   $("#proofHelp").textContent = puedeCompartirArchivos
-    ? "Escoge la captura del pago, elige WhatsApp y luego el chat de Bellmoire."
+    ? "Paso 1: adjunta la captura del pago. Paso 2: toca \"Enviar comprobante por WhatsApp\", elige WhatsApp y el chat de Bellmoire."
     : "Se abre nuestro chat con tu número de pedido; adjunta ahí la captura del pago con el clip de adjuntar.";
 }
-$("#proofFile").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
+let comprobante = null;
+function mostrarComprobante(f){
+  comprobante = f;
+  const listo = !!f;
+  $("#shareProofBtn").hidden = listo || !puedeCompartirArchivos;
+  $("#proofReady").hidden = !listo;
+  $("#proofSend").hidden = !listo;
+  if (listo) {
+    if (f.type.startsWith("image/")) { const r = new FileReader(); r.onload = () => $("#proofThumb").src = r.result; r.readAsDataURL(f); }
+    else $("#proofThumb").removeAttribute("src");
+  }
+}
+/* Paso 1: escoger la foto (no se comparte todavía: Chrome exige un toque para compartir) */
+$("#proofFile").addEventListener("change", e => { const f = e.target.files[0]; if (f) mostrarComprobante(f); e.target.value = ""; });
+$("#proofChange").onclick = () => $("#proofFile").click();
+/* Paso 2: este toque abre el menú de compartir con la foto y el resumen del pedido */
+$("#proofSend").onclick = async () => {
+  const f = comprobante; if (!f) return;
+  let ok = false;
+  try { ok = !navigator.canShare || navigator.canShare({ files: [f] }); } catch(e) { ok = false; }
+  if (!ok) { aviso("Tu celular no deja compartir la foto desde aquí; te abrimos WhatsApp para adjuntarla"); window.open($("#sendProof").href, "_blank"); return; }
   try { await navigator.share({ files: [f], text: textoComprobante() }); aviso("¡Gracias! Revisamos tu pago y te confirmamos."); }
-  catch(err){ if (err.name !== "AbortError") { aviso("No se pudo compartir; te abrimos WhatsApp"); window.open($("#sendProof").href, "_blank"); } }
-  e.target.value = "";
-});
+  catch(err){ if (err.name !== "AbortError") { aviso("No se pudo compartir; te abrimos WhatsApp para adjuntarla"); window.open($("#sendProof").href, "_blank"); } }
+};
 
 $("#keyLabel").textContent = CONFIG.tipoLlave;
 $("#keyValue").textContent = CONFIG.llaveBreB;
