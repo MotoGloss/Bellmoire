@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bellmoire — Blazers, gabanes y trajes">
 <meta property="og:description" content="Elegancia que se lleva puesta. Envíos a toda Colombia.">
-<meta property="og:url" content="https://bellmoire.netlify.app/">
-<meta property="og:image" content="https://bellmoire.netlify.app/og.jpg">
+<meta property="og:url" content="https://bellmoire.pages.dev/">
+<meta property="og:image" content="https://bellmoire.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -283,7 +283,7 @@
     <p>Blazers, gabanes y trajes de corte impecable, pensados para la oficina, una cena o cualquier día en que quieras verte bien sin esfuerzo.</p>
     <div class="hero-btns"><a href="#coleccion" class="btn">Ver colección</a><a href="#como-comprar" class="btn ghost">Cómo comprar</a></div>
   </div>
-  <div class="hero-art" id="heroArt"><img src="fotos/blazer-beige-1.jpg" alt="Blazer slim fit beige Bellmoire"></div>
+  <div class="hero-art" id="heroArt"><img data-foto-src="fotos/blazer-beige-1.jpg" alt="Blazer slim fit beige Bellmoire"></div>
 </section>
 
 <div class="perks"><div>
@@ -439,6 +439,13 @@ const CONFIG = {
 
 };
 
+/* Fotos: la tienda está en Cloudflare Pages (ancho de banda ilimitado), así que las fotos salen de la misma página.
+   Opcional: si algún día se quiere servirlas desde jsDelivr, poner aquí el código del commit de GitHub. */
+const FOTOS_VERSION = "";   // vacío = las fotos salen de la misma página (Cloudflare, sin límite)
+const FOTOS_BASE = FOTOS_VERSION ? `https://cdn.jsdelivr.net/gh/MotoGloss/Bellmoire@${FOTOS_VERSION}/` : "";
+const fotoURL = f => FOTOS_BASE + f;
+const fotoAttrs = f => `src="${fotoURL(f)}" data-local="${f}" onerror="if(this.dataset.local&&this.src.indexOf('jsdelivr')>-1){this.src=this.dataset.local}"`;
+
 /* Trajes: colores y tallas que el cliente puede escoger (confirmados) */
 const TRAJE = {
   coloresBlazer: ["Negro","Blanco","Beige","Azul","Rojo","Vino","Rosado","Gris oscuro","Gris claro"],
@@ -556,7 +563,7 @@ function prenda(tipo, color){
   const l = tipo === "gaban" ? 300 : 200;
   return `<svg viewBox="0 0 240 ${l+40}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${saco(l, tipo==="gaban")}</svg>`;
 }
-const imagen = (p, i=0) => p.fotos && p.fotos.length ? `<img src="${p.fotos[i]||p.fotos[0]}" alt="${p.nombre}" loading="lazy">` : prenda(p.tipo, p.color);
+const imagen = (p, i=0) => p.fotos && p.fotos.length ? `<img ${fotoAttrs(p.fotos[i]||p.fotos[0])} alt="${p.nombre}" loading="lazy">` : prenda(p.tipo, p.color);
 const disponibles = p => p.tallas.filter(t => !(p.agotadas||[]).includes(t));
 
 /* Bolsa guardada en el navegador del cliente */
@@ -655,7 +662,7 @@ function verProducto(id){
     <div class="pd">
       <div class="pd-gallery">
         <div class="main" id="pdMain" style="background:${p.fondo}">${imagen(p)}</div>
-        ${n>1?`<div class="thumbs">${p.fotos.map((f,i)=>`<button data-foto="${i}" data-pid="${p.id}" class="${i?'':'on'}"><img src="${f}" alt=""></button>`).join("")}</div>`:""}
+        ${n>1?`<div class="thumbs">${p.fotos.map((f,i)=>`<button data-foto="${i}" data-pid="${p.id}" class="${i?'':'on'}"><img ${fotoAttrs(f)} alt=""></button>`).join("")}</div>`:""}
       </div>
       <div class="pd-info">
         <div class="eyebrow" style="margin:0">${{blazer:"Blazer slim fit",gaban:"Gabán",traje:"Traje · blazer + pantalón"}[p.tipo]}</div>
@@ -848,7 +855,8 @@ $("#proofFile").addEventListener("change", async e => {
 $("#keyLabel").textContent = CONFIG.tipoLlave;
 $("#keyValue").textContent = CONFIG.llaveBreB;
 $("#keyBox").hidden = $("#copyKey").hidden = !CONFIG.llaveBreB;
-if (CONFIG.qrImagen){ $("#qrImg").src = CONFIG.qrImagen; $("#qrBox").hidden = false; }
+if (CONFIG.qrImagen){ $("#qrImg").src = fotoURL(CONFIG.qrImagen); $("#qrImg").dataset.local = CONFIG.qrImagen; $("#qrImg").onerror = function(){ if (this.src.indexOf("jsdelivr")>-1) this.src = this.dataset.local; }; $("#qrBox").hidden = false; }
+$$("[data-foto-src]").forEach(img => { const f = img.dataset.fotoSrc; img.dataset.local = f; img.onerror = function(){ if (this.src.indexOf("jsdelivr")>-1) this.src = this.dataset.local; }; img.src = fotoURL(f); });
 $("#copyKey").onclick = () => {
   (navigator.clipboard ? navigator.clipboard.writeText(CONFIG.llaveBreB) : Promise.reject())
     .then(() => aviso("Llave copiada")).catch(() => aviso("Llave: " + CONFIG.llaveBreB));
