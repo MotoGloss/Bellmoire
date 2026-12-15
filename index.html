@@ -130,7 +130,7 @@
   .contact{background:var(--paper);border-top:1px solid var(--line)}
   .contact .section{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-top:60px;padding-bottom:60px}
   .contact h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:400}
-  .contact p,.contact a{font-size:15px}
+  .contact p,.contact a{font-size:15px;overflow-wrap:anywhere}
 
   footer{text-align:center;padding:40px 24px 90px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
   footer .logo{justify-content:center;margin-bottom:10px;font-size:24px}
@@ -290,6 +290,7 @@
     summary{font-size:17.5px;line-height:1.3}
     details p, details li{font-size:13.5px;margin-top:8px}
     .contact .section{grid-template-columns:1fr 1fr;gap:16px;padding-top:30px;padding-bottom:30px}
+    #mailBox{grid-column:1/-1}
     .contact h4{margin-bottom:4px;font-size:11px}
     .contact p,.contact a{font-size:14px}
     footer{padding:26px 20px 90px}
@@ -372,9 +373,9 @@
     <h2>Cómo comprar</h2>
     <div class="steps">
       <div><b>01</b><h4>Elige</h4><p>Escoge tus prendas y tu talla, y agrégalas a la bolsa.</p></div>
-      <div><b>02</b><h4>Envía tu pedido</h4><p>Llena tus datos de envío y el pedido nos llega por WhatsApp.</p></div>
+      <div><b>02</b><h4>Tus datos</h4><p>Llena tus datos de envío y te mostramos el total a pagar.</p></div>
       <div><b>03</b><h4>Paga con Bre-B</h4><p>Transfiere el total desde tu banco o Nequi, sin costo.</p></div>
-      <div><b>04</b><h4>Recibe</h4><p>Mándanos el comprobante por WhatsApp y despachamos tu pedido.</p></div>
+      <div><b>04</b><h4>Envía y recibe</h4><p>Envíanos tu pedido con el comprobante por WhatsApp y lo despachamos.</p></div>
     </div>
   </section>
 </div>
@@ -393,6 +394,7 @@
   <section class="section">
     <div><h4>WhatsApp</h4><p><a href="#" class="waLink" id="waText"></a></p></div>
     <div><h4>Horario de atención</h4><p id="horario"></p></div>
+    <div id="mailBox"><h4>Correo</h4><p><a href="#" id="mailLink"></a></p></div>
     <div id="igBox"><h4>Instagram</h4><p><a href="#" id="igLink" target="_blank" rel="noopener"></a></p></div>
   </section>
 </div>
@@ -446,18 +448,19 @@
       <div class="key" id="keyBox"><small id="keyLabel"></small><span id="keyValue"></span></div>
       <button class="copy" id="copyKey">Copiar llave</button>
       <div id="qrBox" hidden><p class="small" style="margin-top:14px">¿Estás comprando desde el computador? Escanea este QR con la app de tu banco o Nequi:</p><img id="qrImg" alt="Código QR Bre-B de Bellmoire"></div>
-      <p style="margin-top:16px">Ya te abrimos WhatsApp con tu pedido. Cuando pagues, envíanos el comprobante y despachamos.</p>
+      <h4 style="font-size:21px;margin-top:22px">Después de pagar</h4><p>Envíanos tu pedido junto con el comprobante por WhatsApp y lo despachamos.</p>
       <div class="proof">
         <label class="btn full wa" id="shareProofBtn" hidden>Adjuntar foto del comprobante<input type="file" id="proofFile" accept="image/*,application/pdf" hidden></label>
         <div class="proof-ready" id="proofReady" hidden>
           <img id="proofThumb" alt="Comprobante adjunto">
           <div><b>Comprobante listo</b><button class="linkish" id="proofChange" type="button">Cambiar foto</button></div>
         </div>
-        <button class="btn full wa" id="proofSend" type="button" hidden>Enviar comprobante por WhatsApp</button>
+        <button class="btn full wa" id="proofSend" type="button" hidden>Enviar pedido y comprobante por WhatsApp</button>
         <a class="btn full wa" id="sendProof" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
         <p class="small" id="proofHelp"></p>
       </div>
-      <button class="linkish" id="done" style="margin-top:14px">Terminar y vaciar la bolsa</button>
+      <button class="linkish" id="backToData" style="margin-top:14px">Volver a mis datos</button><br>
+      <button class="linkish" id="done" style="margin-top:8px">Terminar y vaciar la bolsa</button>
     </div>
   </div>
   <div class="drawer-foot" id="drawerFoot">
@@ -466,7 +469,7 @@
     <div class="total big"><span>Total</span><b id="total">$0</b></div>
     <p class="note" id="freeNote"></p>
     <button class="btn full" id="toCheckout">Continuar</button>
-    <button class="btn full wa" id="sendOrder" hidden>Enviar pedido por WhatsApp</button>
+    <button class="btn full" id="sendOrder" hidden>Continuar al pago</button>
     <button class="linkish full" id="backToBag" hidden style="margin-top:10px">Volver a la bolsa</button>
   </div>
 </aside>
@@ -483,7 +486,7 @@ const CONFIG = {
   tipoLlave: "Llave Bre-B · Nequi Negocios · a nombre de Bellmoire",
   qrImagen: "fotos/qr-breb.png",       // QR Bre-B para pagar desde otro dispositivo
   instagram: "",                       // PENDIENTE: usuario sin @, ej. "bellmoire.co". Vacío = no se muestra
-  correo: "",                          // PENDIENTE: correo para temas de datos personales
+  correo: "bellmoirestore@gmail.com",  // Correo de la tienda
   horario: "Abierto todos los días",
   envio: {                             // El envío va INCLUIDO en el precio de cada prenda
     bogota:   { tiempo: "1 a 2 días hábiles" },
@@ -863,6 +866,7 @@ $("#overlay").onclick = () => { cerrarModal(); cerrarBolsa(); };
 document.addEventListener("keydown", e => { if (e.key==="Escape"){ cerrarModal(); cerrarBolsa(); } });
 $("#toCheckout").onclick = () => etapa(2);
 $("#backToBag").onclick = () => etapa(1);
+document.addEventListener("click", e => { if (e.target.id === "backToData") etapa(2); });
 
 $("#sendOrder").onclick = () => {
   const f = $("#checkout");
@@ -875,9 +879,8 @@ $("#sendOrder").onclick = () => {
   const d = new Date(), num = `B-${String(d.getDate()).padStart(2,"0")}${String(d.getMonth()+1).padStart(2,"0")}-${Math.floor(100+Math.random()*900)}`;
   const lineas = carrito.map(i => { const p=prod(i.id); return `• ${i.cant} x ${p.tipo==="traje" ? "Traje: "+i.det : `${p.nombre} (talla ${i.talla})`} — ${pesos(precioDe(p,z)*i.cant)}`; }).join("\n");
   const nota = $("#cNote").value.trim();
-  const msg = `Hola Bellmoire, quiero hacer este pedido:\n*Pedido #${num}*\n\n${lineas}\n\nTotal: ${pesos(total)} (envío incluido, ${z==="nacional"?"fuera de Bogotá":"Bogotá"})\n\nNombre: ${$("#cName").value}\nCelular: ${$("#cPhone").value}\nCiudad: ${$("#cCity").value}\nDirección: ${$("#cAddr").value}${nota?`\nNota: ${nota}`:""}\n\n${CONFIG.llaveBreB ? `Voy a pagar con Bre-B a la llave ${CONFIG.llaveBreB}.` : "Quiero pagar con Bre-B, ¿me envían la llave?"}`;
-  window.open(waURL(msg), "_blank");
-  ultimoPedido = { num, total, nombre: $("#cName").value, ciudad: $("#cCity").value, dir: $("#cAddr").value };
+  const msg = `Hola Bellmoire, ya pagué este pedido:\n*Pedido #${num}*\n\n${lineas}\n\nTotal: ${pesos(total)} (envío incluido, ${z==="nacional"?"fuera de Bogotá":"Bogotá"})\n\nNombre: ${$("#cName").value}\nCelular: ${$("#cPhone").value}\nCiudad: ${$("#cCity").value}\nDirección: ${$("#cAddr").value}${nota?`\nNota: ${nota}`:""}\n\nPagué con Bre-B${CONFIG.llaveBreB ? ` a la llave ${CONFIG.llaveBreB}` : ""}.`;
+  ultimoPedido = { num, total, msg, nombre: $("#cName").value, ciudad: $("#cCity").value, dir: $("#cAddr").value };
   prepararComprobante();
   $("#payText").innerHTML = CONFIG.llaveBreB
     ? `Transfiere <b>${pesos(total)}</b> desde tu banco o Nequi a esta llave:`
@@ -887,18 +890,18 @@ $("#sendOrder").onclick = () => {
 
 /* ---------- Comprobante de pago ---------- */
 let ultimoPedido = null;
-const textoComprobante = () => `Hola Bellmoire, este es el comprobante de pago del *Pedido #${ultimoPedido.num}*\nNombre: ${ultimoPedido.nombre}\nTotal pagado: ${pesos(ultimoPedido.total)}\nEnvío a: ${ultimoPedido.dir}, ${ultimoPedido.ciudad}`;
+const textoComprobante = () => ultimoPedido.msg;
 const puedeCompartirArchivos = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "c.png", { type: "image/png" })] })); } catch(e) { return false; } })();
 function prepararComprobante(){
   $("#orderNum").textContent = "#" + ultimoPedido.num;
-  $("#sendProof").href = waURL(textoComprobante() + "\n\n(Adjunto la captura del pago)");
+  $("#sendProof").href = waURL(textoComprobante() + "\n\n(Te adjunto el comprobante de pago)");
   mostrarComprobante(null);
-  $("#sendProof").textContent = puedeCompartirArchivos ? "O escribir por WhatsApp y adjuntarlo allá" : "Ya pagué: enviar comprobante";
+  $("#sendProof").textContent = puedeCompartirArchivos ? "O enviar el pedido por WhatsApp y adjuntar el comprobante allá" : "Ya pagué: enviar pedido por WhatsApp";
   $("#sendProof").classList.toggle("wa", !puedeCompartirArchivos);
   $("#sendProof").classList.toggle("ghost", puedeCompartirArchivos);
   $("#proofHelp").textContent = puedeCompartirArchivos
-    ? "Paso 1: adjunta la captura del pago. Paso 2: toca \"Enviar comprobante por WhatsApp\", elige WhatsApp y el chat de Bellmoire."
-    : "Se abre nuestro chat con tu número de pedido; adjunta ahí la captura del pago con el clip de adjuntar.";
+    ? "Paso 1: adjunta la captura del pago. Paso 2: toca \"Enviar pedido y comprobante por WhatsApp\", elige WhatsApp y el chat de Bellmoire."
+    : "Se abre nuestro chat con tu pedido ya escrito; adjunta ahí la captura del pago con el clip de adjuntar y envíalo.";
 }
 let comprobante = null;
 function mostrarComprobante(f){
@@ -921,7 +924,7 @@ $("#proofSend").onclick = async () => {
   let ok = false;
   try { ok = !navigator.canShare || navigator.canShare({ files: [f] }); } catch(e) { ok = false; }
   if (!ok) { aviso("Tu celular no deja compartir la foto desde aquí; te abrimos WhatsApp para adjuntarla"); window.open($("#sendProof").href, "_blank"); return; }
-  try { await navigator.share({ files: [f], text: textoComprobante() }); aviso("¡Gracias! Revisamos tu pago y te confirmamos."); }
+  try { await navigator.share({ files: [f], text: textoComprobante() }); aviso("¡Gracias! Revisamos tu pago y te confirmamos por WhatsApp."); }
   catch(err){ if (err.name !== "AbortError") { aviso("No se pudo compartir; te abrimos WhatsApp para adjuntarla"); window.open($("#sendProof").href, "_blank"); } }
 };
 
@@ -940,6 +943,7 @@ $("#done").onclick = () => { carrito = []; guardar(); $("#checkout").reset(); pi
 $$(".waLink").forEach(a => { a.href = waURL(); a.target = "_blank"; a.rel = "noopener"; });
 $("#waText").textContent = "+57 " + CONFIG.whatsapp.slice(2).replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
 $("#horario").textContent = CONFIG.horario;
+if (CONFIG.correo){ $("#mailLink").href = "mailto:" + CONFIG.correo; $("#mailLink").textContent = CONFIG.correo; } else $("#mailBox").hidden = true;
 if (CONFIG.instagram){ $("#igLink").href = `https://instagram.com/${CONFIG.instagram}`; $("#igLink").textContent = "@" + CONFIG.instagram; }
 else $("#igBox").hidden = true;
 $("#year").textContent = new Date().getFullYear();
